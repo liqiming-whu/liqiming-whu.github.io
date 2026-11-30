@@ -20,7 +20,7 @@ groups:
       - { repo: antigravity-plugins, desc: "Google Antigravity 人设控制台：侧边栏显示当前人设和双形象，监控模型档位与上下文负载，附两套人设规则。", lang: JavaScript, since: "2026-11", updated: "2026-11" }
       - { repo: SillyTavern-PresetLab, desc: "SillyTavern 预设编辑器，能看清最终发给模型的上下文和 Token 分布。", lang: JavaScript, since: "2026-06", updated: "2026-10" }
       - { repo: SillyTavern-Environment-Context, desc: "给 SillyTavern 注入时间、天气、地点、节假日等现实信息。", lang: JavaScript, since: "2026-08", updated: "2026-10" }
-      - { repo: dsh-environment-context, desc: "DeepSeek Harness 的环境上下文插件。", lang: TypeScript, since: "2026-08", updated: "2026-10" }
+      - { repo: dsh-environment-context, desc: "DeepSeek Harness 的环境上下文插件，通过运行时上下文快照注入时间、天气、电量和设备信息。", lang: TypeScript, since: "2026-08", updated: "2026-11" }
       - { repo: dsh-status-card, desc: "给 DeepSeek Harness 的每次回复加一张状态卡片，内置六款模板。", lang: JavaScript, since: "2026-08", updated: "2026-10" }
       - { repo: environment_provider, desc: "Hermes Agent 的环境信息注入插件，只改请求副本，不污染聊天记录。", lang: Python, since: "2026-08", updated: "2026-10" }
       - { repo: rikkahub, desc: "安卓 LLM 客户端 RikkaHub 的个人增强版（fork）。", lang: Kotlin, since: "2026-05", updated: "2026-08", fork: true }
