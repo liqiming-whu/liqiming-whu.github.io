@@ -3,24 +3,25 @@ title: "Krea 2 vs MOSS-Image 人像横评：同提示词下，官模、最佳微
 date: 2026-12-05
 categories: ["AI 工具"]
 tags: ["ComfyUI", "模型评测", "提示词"]
-description: "在 RTX 5070 Ti 12GB 本机上，用完全相同的中文古风与现代自然光人像提示词，正面对比 MOSS-Image 与 Krea 2 的官方底模、各自最佳社区微调，以及 Krea 2 叠加 CC 人像 LoRA 后的上限差异。"
-cover: /assets/img/posts/krea2-vs-moss-portrait-eval/scene-b-5way.webp
+description: "在 RTX 5070 Ti 12GB 本机上，用完全相同的中文古风与现代自然光人像提示词，正面对比 MOSS-Image 与 Krea 2 的官方底模、Krea 2 官模加 LoRA、各自最佳社区微调，以及 Krea 2 最佳底模叠 CC 人像 LoRA 后的上限差异。"
+cover: /assets/img/posts/krea2-vs-moss-portrait-eval/scene-b-6way.webp
 ---
 
 前两天把本地硬盘里囤的几十个 **Krea 2** 和二十多个 **MOSS-Image** 模型集中清了一遍，顺手用固定种子和统一工作流各跑了一轮全量摸底。清理完各自的 T2 淘汰模型之后，自然冒出一个很直接的问题：
 
-**同样是现在本地生图体验最顺手的两套国产/开源新架构，给它们喂一模一样的中文人像长提示词，Krea 2 和 MOSS 到底谁更强？社区微调比官方底模能拉开多少？挂上成熟的人像 LoRA 之后又会差多少？**
+**同样是现在本地生图体验最顺手的两套开源新架构，给它们喂一模一样的中文人像长提示词，Krea 2 和 MOSS 到底谁更强？官方底模直接挂 LoRA 能救到什么程度？社区微调加上成熟 LoRA 又能把上限推多高？**
 
-这篇文章把同一套测试条件下的 **5 个关键档位**拉到同一个画框里正面对比：
+这篇文章把同一套测试条件下的 **6 个关键档位**拉到同一个画框里正面对比：
 
 1. **MOSS 官方底模**：`moss_image_sft_int8_convrot`
 2. **MOSS 最佳社区微调**：`Moss-PaxSinica_V3_int8_convrot`
 3. **Krea 2 官方底模**：`krea2_turbo_int8_convrot`
-4. **Krea 2 裸底模最佳**：`MuseByStableYogi v3.5`（`Krea2-museByStableYogi_v35Int8Extended_v35_int8_convrot`）
-5. **Krea 2 + LoRA 最佳**：`Kroma V7` + `krea2-Cc风情万种-人像`（权重 `1.0`）
+4. **Krea 2 官模 + LoRA**：`krea2_turbo_int8_convrot` + `krea2-Cc风情万种-人像`（权重 `1.0`）
+5. **Krea 2 裸底模最佳**：`MuseByStableYogi v3.5`（`Krea2-museByStableYogi_v35Int8Extended_v35_int8_convrot`）
+6. **Krea 2 + LoRA 最佳**：`Kroma V7` + `krea2-Cc风情万种-人像`（权重 `1.0`）
 
 > **为什么没有「MOSS + LoRA」这一栏？**
-> 目前 MOSS-Image 的 LoRA 生态还处在很早期，无论是社区现成的风格 LoRA，还是我自己用 `AI-Toolkit` 训的几轮人像 LoRA，实测效果都还不够理想——融合自然度不稳定，很容易破坏原底模细腻的皮肤与布料纹理，或者出现画风割裂。相比之下，Krea 2 生态里已经有不少成熟可用的人像/光影风格 LoRA，因此本次专门给 Krea 2 增加了一栏「最佳底模 + LoRA」作为上限参考，MOSS 这边则等后续 LoRA 训练方案与生态成熟后再补测。
+> 目前 MOSS-Image 的 LoRA 生态还处在很早期，无论是社区现成的风格 LoRA，还是我自己用 `AI-Toolkit` 训的几轮人像 LoRA，实测效果都还不够理想——融合自然度不稳定，很容易破坏原底模细腻的皮肤与布料纹理，或者出现画风割裂。相比之下，Krea 2 生态里已经有不少成熟可用的人像/光影风格 LoRA，因此本次专门给 Krea 2 补充了「官模 + LoRA」和「最佳底模 + LoRA」两栏作为参考，MOSS 这边则等后续 LoRA 训练方案与生态成熟后再补测。
 
 ---
 
@@ -62,7 +63,7 @@ cover: /assets/img/posts/krea2-vs-moss-portrait-eval/scene-b-5way.webp
 
 这一组直接沿用了 `MOSS v2` 工作流里自带的超长中文古风提示词，重点考察**超长中文语义遵循、传统织锦与刺绣质感、竹制油纸伞细节，以及东亚古典骨相与氛围感**。
 
-![场景 A 五档横向对比：MOSS 官方、MOSS 最佳、Krea 2 官方、Krea 2 裸模最佳、Krea 2 加 LoRA 最佳](/assets/img/posts/krea2-vs-moss-portrait-eval/scene-a-5way.webp "场景 A 横向对比（点击图片可查看大图）")
+![场景 A 六档横向对比：MOSS 官方、MOSS 最佳、Krea 2 官方、Krea 2 官模加 LoRA、Krea 2 裸模最佳、Krea 2 加 LoRA 最佳](/assets/img/posts/krea2-vs-moss-portrait-eval/scene-a-6way.webp "场景 A 六档横向对比（点击图片可查看大图）")
 
 如果想逐张检查面部肤质、刺绣暗纹和手部细节，可以点开下面的选项卡切换单张大图：
 
@@ -79,28 +80,34 @@ cover: /assets/img/posts/krea2-vs-moss-portrait-eval/scene-b-5way.webp
 </div>
 <div class="tab-item" data-label="3. Krea 2 官方">
 
-![Krea 2 官方底模古风汉服人像](/assets/img/posts/krea2-vs-moss-portrait-eval/a-krea2-official.webp "Krea 2 官方 krea2_turbo · 8步 · 1080×1920")
+![Krea 2 官方底模古风汉服人像](/assets/img/posts/krea2-vs-moss-portrait-eval/a-krea2-official.webp "Krea 2 官方 krea2_turbo 裸模 · 8步 · 1080×1920")
 
 </div>
-<div class="tab-item" data-label="4. Krea 2 裸模最佳（Muse v3.5）">
+<div class="tab-item" data-label="4. Krea 2 官模 + LoRA">
+
+![Krea 2 官方底模叠加 CC 人像 LoRA 古风汉服人像](/assets/img/posts/krea2-vs-moss-portrait-eval/a-krea2-official-lora.webp "Krea 2 官模 + CC风情万种-人像(1.0) · 8步 · 1080×1920")
+
+</div>
+<div class="tab-item" data-label="5. Krea 2 裸模最佳（Muse v3.5）">
 
 ![Krea 2 裸模最佳 Muse v3.5 古风汉服人像](/assets/img/posts/krea2-vs-moss-portrait-eval/a-krea2-best-bare.webp "Krea 2 裸模最佳 Muse v3.5 · 8步 · 1080×1920")
 
 </div>
-<div class="tab-item" data-label="5. Krea 2 + LoRA 最佳（Kroma V7 + CC人像）">
+<div class="tab-item" data-label="6. Krea 2 + LoRA 最佳（Kroma V7 + CC）">
 
 ![Krea 2 最佳 LoRA 组合 Kroma V7 加 CC人像 古风汉服人像](/assets/img/posts/krea2-vs-moss-portrait-eval/a-krea2-best-lora.webp "Krea 2 + LoRA 最佳：Kroma V7 + CC风情万种-人像(1.0) · 8步 · 1080×1920")
 
 </div>
 </div>
 
-这一轮对比下来，几个差异非常直观：
+这一轮六档对比下来，几个差异非常直观：
 
-- **官方底模对决，MOSS 明显占优**：MOSS 官方 `sft_int8` 对超长中文提示词吃得非常透——三分法留白、深灰织锦光泽、伞顶黑色编织网、冷灰绿阴天胶片感一步到位；而 Krea 2 官方 `krea2_turbo` 构图虽然也很守规矩，但画面整体偏淡偏软，布料暗纹与光影纵深弱了一截。
+- **官方底模裸跑，MOSS 明显占优**：MOSS 官方 `sft_int8` 对超长中文提示词吃得非常透——三分法留白、深灰织锦光泽、伞顶黑色编织网、冷灰绿阴天胶片感一步到位；而 Krea 2 官方 `krea2_turbo` 裸跑时构图虽然守规矩，但画面整体偏淡偏软，布料暗纹与光影纵深弱了一截。
+- **Krea 2 官模一挂 `CC人像`，立刻脱胎换骨**：对比第 3 和第 4 栏就能看出，官方 `krea2_turbo` 挂上 `CC风情万种-人像（1.0）` 后，刺绣光泽、眼神精致度与古典剧照氛围瞬间拉满（锐度从 `1.39` 跳到 `1.92`），不过构图也被强行从「侧身远眺」掰成了「直视镜头」，且细节厚重感仍略逊于社区 T0 底模。
 - **裸底模上限，两者打成不同流派的平手**：
   - **MOSS `PaxSinica V3`** 是全库微纹理最扎实的一个（衣料织锦反光、发丝细节、油纸伞磨损边缘都极具电影厚重感，几乎没有“塑料味”）；如果你更偏爱高级美人颜或极致纪实感，MOSS 阵营的 `dirtyMoss` 和 `1111_hina_R4` 也处在同梯队。
   - **Krea 2 `Muse v3.5`（裸模）** 则把 Krea 2 原生 2.0MP 分辨率的优势拉满了：1080×1920 下锁骨细痣、眼睫毛、领口刺绣和伞边破损细节极其锐利干净，丝毫不输 MOSS 最佳微调。
-- **Krea 2 挂上 `CC风情万种-人像` 后，质感从“写真”变成“剧照特写”**：在参与实测的 9 款 Krea 2 底模里，`Kroma V7 + CC人像` 是综合表现最稳的一组——它是少数在 `1.0` 权重下依然老老实实保持「侧身望向远方」古典意境、没有强行改成直视镜头的组合，皮肤细微毛孔与竹伞质感都很自然，且 100% 放大零伪影。
+- **Krea 2 最佳底模 + LoRA**：在实测的 9 款 Krea 2 底模里，`Kroma V7 + CC人像` 是综合表现最稳的一组——它是少数在 `1.0` 权重下依然老老实实保持「侧身望向远方」古典意境、没有强行改成直视镜头的组合，皮肤细微毛孔与竹伞质感都很自然，且 100% 放大零伪影。
 
 ---
 
@@ -108,9 +115,9 @@ cover: /assets/img/posts/krea2-vs-moss-portrait-eval/scene-b-5way.webp
 
 第二组换成日常更常用的现代写实人像：窗边百叶窗斜阳、发丝逆光、米白粗针织开衫、真实肤质与双手端咖啡杯。
 
-![场景 B 五档横向对比：MOSS 官方、MOSS 最佳、Krea 2 官方、Krea 2 裸模最佳、Krea 2 加 LoRA 最佳](/assets/img/posts/krea2-vs-moss-portrait-eval/scene-b-5way.webp "场景 B 横向对比（点击图片可查看大图）")
+![场景 B 六档横向对比：MOSS 官方、MOSS 最佳、Krea 2 官方、Krea 2 官模加 LoRA、Krea 2 裸模最佳、Krea 2 加 LoRA 最佳](/assets/img/posts/krea2-vs-moss-portrait-eval/scene-b-6way.webp "场景 B 六档横向对比（点击图片可查看大图）")
 
-同样可以通过选项卡切换查看五张单图细节：
+同样可以通过选项卡切换查看六张单图细节：
 
 <div class="tabs">
 <div class="tab-item" data-label="1. MOSS 官方">
@@ -125,40 +132,43 @@ cover: /assets/img/posts/krea2-vs-moss-portrait-eval/scene-b-5way.webp
 </div>
 <div class="tab-item" data-label="3. Krea 2 官方">
 
-![Krea 2 官方底模现代自然光人像](/assets/img/posts/krea2-vs-moss-portrait-eval/b-krea2-official.webp "Krea 2 官方 krea2_turbo · 8步 · 1080×1920")
+![Krea 2 官方底模现代自然光人像](/assets/img/posts/krea2-vs-moss-portrait-eval/b-krea2-official.webp "Krea 2 官方 krea2_turbo 裸模 · 8步 · 1080×1920")
 
 </div>
-<div class="tab-item" data-label="4. Krea 2 裸模最佳（Muse v3.5）">
+<div class="tab-item" data-label="4. Krea 2 官模 + LoRA">
+
+![Krea 2 官方底模叠加 CC 人像 LoRA 现代自然光人像](/assets/img/posts/krea2-vs-moss-portrait-eval/b-krea2-official-lora.webp "Krea 2 官模 + CC风情万种-人像(1.0) · 8步 · 1080×1920")
+
+</div>
+<div class="tab-item" data-label="5. Krea 2 裸模最佳（Muse v3.5）">
 
 ![Krea 2 裸模最佳 Muse v3.5 现代自然光人像](/assets/img/posts/krea2-vs-moss-portrait-eval/b-krea2-best-bare.webp "Krea 2 裸模最佳 Muse v3.5 · 8步 · 1080×1920")
 
 </div>
-<div class="tab-item" data-label="5. Krea 2 + LoRA 最佳（Kroma V7 + CC人像）">
+<div class="tab-item" data-label="6. Krea 2 + LoRA 最佳（Kroma V7 + CC）">
 
 ![Krea 2 最佳 LoRA 组合 Kroma V7 加 CC人像 现代自然光人像](/assets/img/posts/krea2-vs-moss-portrait-eval/b-krea2-best-lora.webp "Krea 2 + LoRA 最佳：Kroma V7 + CC风情万种-人像(1.0) · 8步 · 1080×1920")
 
 </div>
 </div>
 
-到了现代自然光场景，两套架构的风格分化一下就拉开了：
+到了现代自然光场景，两套架构的风格分化和 LoRA 的拉升幅度更加直观：
 
 - **MOSS 偏“清新日系自然光抓拍”**：无论是官方 `sft_int8` 还是 `PaxSinica V3`，曝光更亮、笑容更松弛，皮肤白皙透亮且带有自然的日光高光，`PaxSinica V3` 的针织毛绒感和窑变陶杯细节尤其扎实，双手形态非常自然。
-- **Krea 2 裸模在立体布光上更有“相机镜头感”**：
-  - 官方 `krea2_turbo` 裸模虽然还是略显清淡，但百叶窗侧逆光和室内景深已经很有氛围；
-  - `Muse v3.5` 裸模直接把表现拉高一个档次——颧骨上的微细雀斑和自然反光、飘着热气的咖啡杯、层次分明的窗边木质百叶窗，单靠裸底模就已经非常能打。
-- **`Kroma V7 + CC人像` 直接把现代光影氛围推到天花板**：柔和的午后暖阳、耳侧逆光碎发、锁骨与毛衣的细腻明暗过渡，在现代情绪人像上几乎是降维打击，而且依然保持着 32 秒出 1080×1920 的高效率。
+- **Krea 2 官模裸跑 vs 官模 + LoRA**：官方 `krea2_turbo` 裸跑在 B 组里明显偏淡偏柔（锐度 `1.12`），但一挂上 `CC人像`，暖阳侧逆光、发丝金边和复古胶片氛围瞬间起飞，直接达到能和不少社区微调掰手腕的可用水准（只比 `Kroma V7 + CC` 稍逊半档皮肤真实颗粒感与景深通透度）。
+- **Krea 2 裸模最佳 `Muse v3.5` 与最佳组合 `Kroma V7 + CC人像`**：`Muse v3.5` 裸跑就能给出颧骨微雀斑、热气咖啡和极脆的木百叶窗层次；而 `Kroma V7 + CC人像` 则把午后暖阳、耳侧逆光碎发和情绪氛围直接拉满，且依然保持着 32 秒出 1080×1920 的高效率。
 
 ---
 
 ## Krea 2 的 LoRA 加成有多大？以及为什么暂不测 MOSS + LoRA
 
-为了把 LoRA 的作用看得更清楚，我把同一场景下「裸底模 vs 加 `CC风情万种-人像（1.0）`」的前后变化单独抽了两组出来——左边是平平无奇的 Krea 2 官方底模，右边是主打极致素颜真实感的 `IntoRealismAsian`：
+为了把 LoRA 的作用看得更清楚，我把同一场景下「裸底模 vs 加 `CC风情万种-人像（1.0）`」的前后变化单独抽了两组出来——左边是官方底模 `krea2_turbo`，右边是主打极致素颜真实感的 `IntoRealismAsian`：
 
 ![Krea 2 叠加 CC 风情万种人像 LoRA 前后对比](/assets/img/posts/krea2-vs-moss-portrait-eval/krea2-lora-effect.webp "Krea 2 叠加 CC风情万种-人像(1.0) 前后效果对比（场景 B）")
 
 这张前后对比图基本说明了 Krea 2 LoRA 的真实威力，也顺带暴露了两个实操中必须注意的细节：
 
-1. **对弱底模是脱胎换骨，对纪实底模是神级化学反应**：官方 `krea2_turbo` 挂上 CC 人像后，从略显平淡的直出图直接升级成通透的杂志大片；而更惊喜的是 `IntoRealismAsian`——它裸跑时偏向普通路人抓拍，叠上 CC 人像后**竟然完整保留了毫无 AI 模板味的真实笑容与自然骨相**，同时吃进了顶级的百叶窗暖光和热气咖啡细节，是整批 36 张图里最像真实摄影师实拍的一张。
+1. **对官模是起死回生，对纪实底模是神级化学反应**：官方 `krea2_turbo` 挂上 CC 人像后，从略显平淡的直出图直接升级成通透的杂志大片；而更惊喜的是 `IntoRealismAsian`——它裸跑时偏向普通路人抓拍，叠上 CC 人像后**竟然完整保留了毫无 AI 模板味的真实笑容与自然骨相**，同时吃进了顶级的百叶窗暖光和热气咖啡细节，是整批 36 张图里最像真实摄影师实拍的一张。
 2. **权重给满 `1.0` 会有「同脸」和「抢构图」副作用**：当权重开到 `1.0` 时，CC 人像的风格拉扯力非常强——测试的 9 款 Krea 2 底模里，有大半在场景 B 被统一拉成了“低丸子头 + 微微歪头 + 同款精致微忧郁美人脸”，场景 A 里的“侧身远眺”也被掰成了“回眸直视镜头”。另外在 `Muse v3.5` 这种本身锐度极高的底模上硬叠 `1.0` 权重，场景 A 的脸颊和衣襟还会出现细碎的白色斑点伪影。**日常搭配社区微调底模时，把这类风格 LoRA 降到 `0.65–0.80` 会稳得多。**
 3. **关于 MOSS 的 LoRA 现状**：MOSS-Image 目前在全量 SFT 微调底模上已经非常成熟（比如 `PaxSinica V3`、`dirtyMoss`、`1111_hina_R4`、`moodyMossMix` 这几个 5GB 左右的量化底模直出就已经极强），但在 **LoRA 层面确实明显落后于 Krea 2**。现阶段无论是社区放出的风格 LoRA，还是本地自己跑 `AI-Toolkit` 训的人像 LoRA，要么融合生硬、吃掉原底模干净的微纹理，要么在不同微调底模之间泛化很差。与其硬塞一个观感拉胯的「MOSS + LoRA」来凑数，不如如实说明现状，把现阶段的 MOSS 当作「强裸底模直出引擎」来用。
 
@@ -168,9 +178,10 @@ cover: /assets/img/posts/krea2-vs-moss-portrait-eval/scene-b-5way.webp
 
 | 档位 | 代表模型 | 实测耗时 | 分辨率 | 场景 A 锐度 | 场景 B 锐度 | 一句话评价 |
 | :--- | :--- | :-: | :-: | :-: | :-: | :--- |
-| **MOSS 官方** | `moss_image_sft_int8_convrot` | 35–40s | 848×1488 | 3.46 | 1.69 | 中文理解稳、古风布料与氛围远超 Krea 2 官模 |
+| **MOSS 官方** | `moss_image_sft_int8_convrot` | 35–40s | 848×1488 | 3.46 | 1.69 | 中文理解稳、古风布料与氛围远超 Krea 2 官模裸跑 |
 | **MOSS 最佳** | `Moss-PaxSinica_V3_int8_convrot` | 32–33s | 848×1488 | **4.16** | **2.73** | 裸模微纹理与写实厚重感拉满，不挂 LoRA 直接能打 |
 | **Krea 2 官方** | `krea2_turbo_int8_convrot` | 30–33s | 1080×1920 | 1.39 | 1.12 | 裸跑偏淡偏软，但 8 步 2MP 速度极快、适合作为底座 |
+| **Krea 2 官模 + LoRA** | `krea2_turbo` + `CC风情万种-人像` | 33–34s | 1080×1920 | 1.92 | 1.58 | 挂上 LoRA 立刻起飞，光影氛围追平社区底模，但细节略逊 T0 |
 | **Krea 2 裸模最佳** | `MuseByStableYogi v3.5` | 29–33s | 1080×1920 | 2.59 | 2.63 | 裸模肤质、雀斑与窗边通透光影极强，2MP 细节扎实 |
 | **Krea 2 + LoRA 最佳** | `Kroma V7` + `CC风情万种-人像` | 32–33s | 1080×1920 | 1.88 | 2.00 | 综合最稳、零噪点、现代逆光与特写颜值天花板 |
 
@@ -179,4 +190,6 @@ cover: /assets/img/posts/krea2-vs-moss-portrait-eval/scene-b-5way.webp
 最后按使用习惯给个简单结论：
 
 - **不想折腾 LoRA、习惯用大段中文直接写意境和古风场景**：优先选 **MOSS-Image**（主推 `PaxSinica V3`、`dirtyMoss` 或走纪实路线的 `1111_hina_R4`），25 步直出就有极高的完成度，而且单个量化模型只要 5GB 左右，对硬盘很友好。
-- **想要高分辨率（2MP）直出、极致现代逆光氛围，或者依赖人物/风格 LoRA 组合玩法**：优先选 **Krea 2**。裸跑首选 `Muse v3.5` 或 `Kroma V7`；挂 `CC风情万种-人像` 这类风格 LoRA 时，稳健选 `Kroma V7`，想要极致“去 AI 味”的真实感强烈推荐试试 `IntoRealismAsian`，权重控制在 `0.65–0.85` 之间基本不会翻车。
+- **想要高分辨率（2MP）直出、极致现代逆光氛围，或者依赖人物/风格 LoRA 组合玩法**：优先选 **Krea 2**。即使只留官方 `krea2_turbo` 搭一个好的人像 LoRA 也能出很能打的图；追求更高上限的话，裸跑首选 `Muse v3.5`，挂风格 LoRA 稳健选 `Kroma V7`，想要极致“去 AI 味”的真实感强烈推荐试试 `IntoRealismAsian`，权重控制在 `0.65–0.85` 之间基本不会翻车。
+
+对两套架构在大尺度空间构图与反重力物理提示词上的表现感兴趣的话，可以看另一篇专门测巨构场景的横评：[Krea 2 vs MOSS-Image 巨构场景横评](/posts/krea2-vs-moss-megastructure-eval/)。
