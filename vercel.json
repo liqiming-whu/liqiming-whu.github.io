@@ -1,7 +1,0 @@
-{
-  "$schema": "https://openapi.vercel.sh/vercel.json",
-  "framework": null,
-  "installCommand": "python3 -m pip install -r requirements.txt || python3 -m pip install --user -r requirements.txt || pip3 install --break-system-packages -r requirements.txt",
-  "buildCommand": "python3 build.py",
-  "outputDirectory": "dist"
-}

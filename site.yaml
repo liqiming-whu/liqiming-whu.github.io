@@ -6,7 +6,6 @@ author: Venuslee
 url: https://blog.venuslee.top   # 主域名：RSS、canonical 和分享链接都用它
 email: 1914658215@qq.com
 github: https://github.com/liqiming-whu
-old_site: https://venuslee.vercel.app/
 since: 2021
 beian: 鄂ICP备2020017072号
 license: CC BY-NC-SA 4.0
@@ -71,7 +70,6 @@ pages:
 links:
   - group: 友情链接
     items:
-      - { name: Venusleeyous, desc: 作者的旧站, url: "https://venuslee.vercel.app/", avatar: /assets/img/tx.jpg }
       - { name: JerryC, desc: 旧站主题的作者, url: "https://immyw.com/" }
       - { name: Hexo, desc: 快速、简洁且高效的博客框架, url: "https://hexo.io/zh-cn/", avatar: /assets/img/links/hexo.svg }
   - group: 网站
