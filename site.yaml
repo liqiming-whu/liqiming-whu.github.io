@@ -68,9 +68,6 @@ pages:
 
 # ---------- 友链 ----------
 links:
-  - group: 友情链接
-    items:
-      - { name: Hexo, desc: 快速、简洁且高效的博客框架, url: "https://hexo.io/zh-cn/", avatar: /assets/img/links/hexo.svg }
   - group: 网站
     items:
       - { name: bilibili, desc: 学习（摸鱼）圣地, url: "https://www.bilibili.com/", avatar: /assets/img/links/bilibili.jpg }
