@@ -22,6 +22,8 @@ cover: /assets/img/posts/krea2-vs-moss-portrait-eval/scene-b-6way.webp
 
 > **为什么没有「MOSS + LoRA」这一栏？**
 > 目前 MOSS-Image 的 LoRA 生态还处在很早期，无论是社区现成的风格 LoRA，还是我自己用 `AI-Toolkit` 训的几轮人像 LoRA，实测效果都还不够理想——融合自然度不稳定，很容易破坏原底模细腻的皮肤与布料纹理，或者出现画风割裂。相比之下，Krea 2 生态里已经有不少成熟可用的人像/光影风格 LoRA，因此本次专门给 Krea 2 补充了「官模 + LoRA」和「最佳底模 + LoRA」两栏作为参考，MOSS 这边则等后续 LoRA 训练方案与生态成熟后再补测。
+>
+> **2026-12-10 补测更新**：切换 `MOSS-Image-Base` 训练配方后，MOSS 人物 LoRA 已经彻底可用，同提示词、同构图与全量 T0 人物 LoRA 补测见续篇：[Krea 2 vs MOSS-Image 人物 LoRA 横评](/posts/krea2-vs-moss-character-lora-eval/)。
 
 ---
 
@@ -192,4 +194,4 @@ cover: /assets/img/posts/krea2-vs-moss-portrait-eval/scene-b-6way.webp
 - **不想折腾 LoRA、习惯用大段中文直接写意境和古风场景**：优先选 **MOSS-Image**（主推 `PaxSinica V3`、`dirtyMoss` 或走纪实路线的 `1111_hina_R4`），25 步直出就有极高的完成度，而且单个量化模型只要 5GB 左右，对硬盘很友好。
 - **想要高分辨率（2MP）直出、极致现代逆光氛围，或者依赖人物/风格 LoRA 组合玩法**：优先选 **Krea 2**。即使只留官方 `krea2_turbo` 搭一个好的人像 LoRA 也能出很能打的图；追求更高上限的话，裸跑首选 `Muse v3.5`，挂风格 LoRA 稳健选 `Kroma V7`，想要极致“去 AI 味”的真实感强烈推荐试试 `IntoRealismAsian`，权重控制在 `0.65–0.85` 之间基本不会翻车。
 
-对两套架构在大尺度空间构图与反重力物理提示词上的表现感兴趣的话，可以看另一篇专门测巨构场景的横评：[Krea 2 vs MOSS-Image 巨构场景横评](/posts/krea2-vs-moss-megastructure-eval/)。
+对同提示词下两套架构挂载自训人物 LoRA 的表现感兴趣，可以接着看后续补测篇：[Krea 2 vs MOSS-Image 人物 LoRA 横评](/posts/krea2-vs-moss-character-lora-eval/)；如果想看两套架构在大尺度空间构图与反重力物理提示词上的表现，可以看另一篇专门测巨构场景的横评：[Krea 2 vs MOSS-Image 巨构场景横评](/posts/krea2-vs-moss-megastructure-eval/)。
