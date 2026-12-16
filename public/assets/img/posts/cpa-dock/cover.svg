@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 760" role="img" aria-labelledby="name desc">
+  <title id="name">CPA Dock</title>
+  <desc id="desc">月光下的灯塔照亮一艘小帆船，左边是 CPA Dock 字样。</desc>
+  <defs>
+    <linearGradient id="sky" x2="1" y2="0.25"><stop stop-color="#092538"/><stop offset=".7" stop-color="#1d4856"/></linearGradient>
+    <linearGradient id="shade"><stop stop-color="#0d293c"/><stop offset=".23" stop-color="#0d293c" stop-opacity=".96"/><stop offset=".53" stop-color="#0d293c" stop-opacity="0"/></linearGradient>
+  </defs>
+  <rect width="1440" height="760" fill="url(#sky)"/>
+  <g transform="translate(36 6) scale(2.6)" fill="none">
+          <defs>
+            <linearGradient id="light">
+              <stop stop-color="#fdf0bb" stop-opacity="0" />
+              <stop offset="1" stop-color="#fff0ae" stop-opacity=".72" />
+            </linearGradient>
+            <linearGradient id="sea" x1="0" x2="0.2" y1="0" y2="1">
+              <stop stop-color="#2b787b" />
+              <stop offset="1" stop-color="#123e53" />
+            </linearGradient>
+            <radialGradient id="glow">
+              <stop stop-color="#ffe8a5" />
+              <stop offset="1" stop-color="#ffde8e" stop-opacity="0" />
+            </radialGradient>
+          </defs>
+          <circle cx="463" cy="46" r="21" fill="#fff6da" />
+          <circle cx="454" cy="39" r="20" fill="#1d4856" />
+          <path d="M18 121 66 71l86 45 54-15 70 56 82-31 76 18 88-53 29 15v118H0z" fill="#2c5964" />
+          <path d="m0 129 106 2 110 54 45-17 36 7 52-28 105 17 55-30 44-6v76H0z" fill="#1a4653" />
+          <path d="M0 190h540v100H0z" fill="url(#sea)" />
+          <path
+            d="M8 218q128-41 253 5t280 6M60 246q88-31 228 8t252 3M203 202h64m-149 15h68m114 12h33m-69 11h36m-172 14h57m-82 19h75"
+            stroke="#7fbcb2"
+            opacity=".55"
+            stroke-width="2"
+          />
+          <path d="M297 200l35-16 50-10 64 2 47-22 47-7v143H381l-81-28 64-12 12-19-79-12z" fill="#102e41" />
+          <path d="m295 202 37-18 50-9 64 2 47-22 47-8v9l-54 11-37 20-81 1z" fill="#589e8b" />
+          <path d="M388 86 24 0H0v175l388-79Z" fill="url(#light)" />
+          <path d="M367 183 382 93h26l14 90" fill="#e8e8d8" />
+          <path d="M399 93h9l14 90h-21z" fill="#8db0ac" />
+          <path d="M378 113h32l2 13h-36zm-7 42h46l2 12h-50z" fill="#d27c5e" />
+          <path d="M372 95h45v6h-45zm5-19h35v19h-35zm-5 0 23-21 22 21z" fill="#0a2636" />
+          <path d="M395 60V45" stroke="#0a2636" stroke-width="3" />
+          <path d="M381 80h27v13h-27z" fill="#ffe6a5" />
+          <path d="M392 80v13m9-13v13" stroke="#183749" stroke-width="2" />
+          <circle cx="391" cy="86" r="32" fill="url(#glow)" opacity=".75" />
+          <path d="M388 183v-13q7-8 14 0v13zm-1-37v-10h7v10zm38 29v-15l19-14 17 14v15z" fill="#112c3b" />
+          <path d="M421 160l23-17 21 17z" fill="#ed9877" />
+          <path d="M431 162h7v7h-7zm15 0h7v7h-7z" fill="#ffdd91" />
+          <path
+            d="M192 91q7-3 13 5 6-7 13-5m16-22q6-1 10 4 5-6 10-5m35 30q6-2 10 4 7-6 11-4"
+            stroke="#e0eee1"
+            stroke-width="2"
+            stroke-linecap="round"
+          />
+          <path d="M234 209h34l-7 7h-19z" fill="#0f3244" />
+          <path d="M251 207v-24l-14 24zm3 0v-16l10 16z" fill="#fcf1d9" />
+          <g fill="#fff2c9">
+            <circle cx="315" cy="56" r="1.7" />
+            <circle cx="228" cy="31" r="1.5" />
+            <circle cx="485" cy="96" r="1.8" />
+            <circle cx="347" cy="24" r="1.2" />
+          </g>
+        </g>
+  <rect width="1440" height="760" fill="url(#shade)"/>
+  <g font-family="Segoe UI, PingFang SC, Microsoft YaHei, sans-serif">
+    <circle cx="113" cy="216" r="9" fill="#8ce4bf"/>
+    <text x="145" y="225" font-size="26" letter-spacing="4" fill="#a8edd7">v0.1.0</text>
+    <text x="92" y="375" font-size="121" font-weight="700" letter-spacing="-5" fill="#ffffff">CPA Dock</text>
+    <text x="102" y="455" font-size="42" font-weight="500" fill="#dcf7ee">CLIProxyAPI 本机启动器</text>
+    <text x="104" y="543" font-size="29" letter-spacing="1.4" fill="#a9c9d0">Android  ·  Windows  ·  macOS</text>
+  </g>
+</svg>
