@@ -19,7 +19,7 @@ groups:
     items:
       - { repo: claude-code-plugins, desc: "Claude Code 插件合集：人设控制台用 /persona 切换人设，状态栏显示额度、上下文和缓存命中率；环境上下文给每条消息附上时间和天气。人设包和 DSH 版通用。", lang: TypeScript, since: "2026-12", updated: "2026-12" }
       - { repo: dsh-persona-hub, desc: "DeepSeek Harness 人设控制台：内置哈基米、小克、小鲸鱼三位人设，侧栏一键切换、按会话绑定，预览写实和二次元双形象，显示上下文负载；附人设管理 Skill 和裸模工具预设。", lang: TypeScript, since: "2026-11", updated: "2026-12" }
-      - { repo: antigravity-plugins, desc: "Google Antigravity 人设控制台：侧边栏显示当前人设、双形象和状态徽标，监控模型档位与上下文负载；附哈基米、小克两套人设规则和独立 Skill。", lang: JavaScript, since: "2026-11", updated: "2026-12" }
+      - { repo: antigravity-plugins, desc: "Google Antigravity 插件合集：侧边栏人设控制台与哈基米、小克双形象人设，缓存友好环境上下文注入，分角色本地记忆引擎（persona-memory v2.2），以及哈基米专属长期记忆插件与「哈基米记忆屋」MCP App 面板（hajimi-memory）。", lang: JavaScript, since: "2026-11", updated: "2026-12" }
   - name: 其他 Agent 与聊天客户端
     desc: 同样的想法搬到别的宿主上：让模型知道「现在」是什么时候、在哪儿。
     color: "#7462B0"
