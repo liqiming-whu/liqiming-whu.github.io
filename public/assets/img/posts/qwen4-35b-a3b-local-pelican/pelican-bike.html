@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang='zh'>
+<head>
+<meta charset='utf-8'>
+<title>鹈鹕骑自行车</title>
+<style>html,body{margin:0;padding:0;background:#141a26}svg{display:block;width:100%;height:auto;border-radius:12px}</style>
+</head>
+<body>
+<svg id='scene' viewBox='0 0 960 540' preserveAspectRatio='xMidYMid meet' xmlns='http://www.w3.org/2000/svg'>
+<title>鹈鹕骑自行车</title>
+<defs>
+<linearGradient id='skyG' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#84b9d9'/><stop offset='.58' stop-color='#d7e8ee'/><stop offset='1' stop-color='#fbe6bd'/></linearGradient>
+<radialGradient id='sunG'><stop offset='0' stop-color='#fff8dc'/><stop offset='.55' stop-color='#ffedae' stop-opacity='.75'/><stop offset='1' stop-color='#ffedae' stop-opacity='0'/></radialGradient>
+<linearGradient id='roadG' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#565a63'/><stop offset='1' stop-color='#2b2d33'/></linearGradient>
+<linearGradient id='bodyG' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#fff'/><stop offset='1' stop-color='#d9d5c9'/></linearGradient>
+<linearGradient id='wingG' x1='0' y1='0' x2='1' y2='.4'><stop offset='0' stop-color='#f6f4ee'/><stop offset='.7' stop-color='#e4e1d6'/><stop offset='1' stop-color='#b9b5a8'/></linearGradient>
+<linearGradient id='beakG' x1='0' y1='0' x2='1' y2='.3'><stop offset='0' stop-color='#f7b64d'/><stop offset='1' stop-color='#e0792a'/></linearGradient>
+<linearGradient id='pouchG' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#f3c069'/><stop offset='1' stop-color='#e69a48'/></linearGradient>
+<filter id='blurS'><feGaussianBlur stdDeviation='4'/></filter>
+</defs>
+<rect width='960' height='540' fill='url(#skyG)'/>
+<circle cx='800' cy='86' r='92' fill='url(#sunG)'/>
+<circle cx='800' cy='86' r='30' fill='#fff7da'/>
+<g id='clouds'><g id='cloudSet' fill='#fff'>
+<ellipse cx='96' cy='96' rx='48' ry='15' opacity='.9'/><ellipse cx='126' cy='86' rx='32' ry='12' opacity='.9'/><ellipse cx='62' cy='88' rx='26' ry='10' opacity='.85'/>
+<ellipse cx='520' cy='142' rx='40' ry='12' opacity='.7'/><ellipse cx='548' cy='134' rx='26' ry='9' opacity='.7'/>
+<ellipse cx='806' cy='64' rx='36' ry='11' opacity='.8'/>
+</g><use href='#cloudSet' transform='translate(960 0)'/></g>
+<g id='hills'><path id='hillSet' d='M0 452C70 400 150 394 222 428C268 450 310 450 348 436C430 404 480 394 552 424C606 446 664 446 726 428C800 406 872 400 960 452Z' fill='#bccfc3'/><use href='#hillSet' transform='translate(960 0)'/></g>
+<g id='trees'><g id='treeSet'>
+<rect x='56' y='398' width='9' height='54' fill='#6d5140'/><ellipse cx='60' cy='386' rx='36' ry='30' fill='#4f7d5e'/><ellipse cx='42' cy='398' rx='22' ry='19' fill='#558766'/><ellipse cx='78' cy='398' rx='22' ry='19' fill='#4f7d5e'/>
+<rect x='416' y='404' width='8' height='48' fill='#6d5140'/><ellipse cx='420' cy='392' rx='32' ry='27' fill='#4f7d5e'/><ellipse cx='436' cy='402' rx='20' ry='17' fill='#558766'/>
+<rect x='776' y='400' width='9' height='52' fill='#6d5140'/><ellipse cx='780' cy='388' rx='34' ry='29' fill='#4f7d5e'/><ellipse cx='797' cy='399' rx='21' ry='18' fill='#558766'/>
+</g><use href='#treeSet' transform='translate(960 0)'/></g>
+<rect y='450' width='960' height='7' fill='#d9d1bd'/>
+<rect y='456' width='960' height='84' fill='url(#roadG)'/>
+<g id='roadmarks'><g id='dashSet' fill='#efe9d6' opacity='.85'>
+<rect x='24' y='494' width='84' height='8' rx='4'/><rect x='264' y='494' width='84' height='8' rx='4'/><rect x='504' y='494' width='84' height='8' rx='4'/><rect x='744' y='494' width='84' height='8' rx='4'/>
+</g><use href='#dashSet' transform='translate(960 0)'/></g>
+<ellipse cx='482' cy='463' rx='218' ry='12' fill='#0b0d12' opacity='.24' filter='url(#blurS)'/>
+<line id='crankF' x1='470' y1='400' x2='504' y2='400' stroke='#212329' stroke-width='9' stroke-linecap='round'/>
+<g id='pedalF'><rect x='-13' y='-3' width='26' height='7' rx='3' fill='#1d1f24'/></g>
+<path id='legFt' d='M428 262L460 330' fill='none' stroke='#343840' stroke-width='12' stroke-linecap='round'/>
+<path id='legFs' d='M460 330L470 394' fill='none' stroke='#343840' stroke-width='9' stroke-linecap='round'/>
+<g id='footF'><path d='M-11 -3L15 -5Q23 -3 21 3L13 7L-9 6Q-15 2 -11 -3Z' fill='#343840'/></g>
+<g id='wheelR'>
+<circle cx='320' cy='382' r='72' fill='none' stroke='#23252b' stroke-width='11'/><circle cx='320' cy='382' r='60' fill='none' stroke='#c9cdd6' stroke-width='5'/>
+<g id='spokesR' stroke='#9aa1ac' stroke-width='1.6'><path d='M260 382L380 382'/><path d='M268 352L372 412'/><path d='M290 330L350 434'/><path d='M320 322L320 442'/><path d='M350 330L290 434'/><path d='M372 352L268 412'/><circle cx='320' cy='382' r='12' fill='none' stroke='#43474f' stroke-width='4'/></g>
+<circle cx='320' cy='382' r='7' fill='#8d939d'/>
+</g>
+<g id='wheelF'>
+<circle cx='640' cy='382' r='72' fill='none' stroke='#23252b' stroke-width='11'/><circle cx='640' cy='382' r='60' fill='none' stroke='#c9cdd6' stroke-width='5'/>
+<g id='spokesF' stroke='#9aa1ac' stroke-width='1.6'><path d='M580 382L700 382'/><path d='M588 352L692 412'/><path d='M610 330L670 434'/><path d='M640 322L640 442'/><path d='M670 330L610 434'/><path d='M692 352L588 412'/></g>
+<circle cx='640' cy='382' r='7' fill='#8d939d'/>
+</g>
+<g stroke='#c8403f' stroke-width='7' stroke-linecap='round' fill='none'><path d='M470 400L420 282'/><path d='M420 282L614 266'/><path d='M470 400L610 270'/><path d='M470 400L322 382'/><path d='M420 284L322 382'/></g>
+<path d='M614 266L640 382' stroke='#3a3d45' stroke-width='6' stroke-linecap='round' fill='none'/>
+<path d='M614 266L604 244Q598 234 584 238L562 246' stroke='#2c2e34' stroke-width='6' stroke-linecap='round' fill='none'/>
+<path d='M420 282L414 260' stroke='#8d939d' stroke-width='6' stroke-linecap='round'/>
+<path d='M386 258Q412 248 438 258Q412 268 386 258Z' fill='#26262c'/>
+<path d='M322 370L468 375' stroke='#454951' stroke-width='3.5' fill='none'/><path d='M322 394L466 424' stroke='#454951' stroke-width='3.5' fill='none'/>
+<path id='chainMove' d='M322 370L468 375' stroke='#767b86' stroke-width='2' fill='none' stroke-dasharray='6 5'/>
+<g id='ringN'><circle cx='470' cy='400' r='25' fill='none' stroke='#3d4149' stroke-width='4'/><circle cx='470' cy='400' r='27' fill='none' stroke='#3d4149' stroke-width='3' stroke-dasharray='3 4'/><circle cx='470' cy='400' r='7' fill='#3d4149'/></g>
+<line id='crankN' x1='470' y1='400' x2='504' y2='400' stroke='#2c2e35' stroke-width='9' stroke-linecap='round'/>
+<g id='pedalN'><rect x='-13' y='-3' width='26' height='7' rx='3' fill='#24262c'/></g>
+<g id='pelican'>
+<path d='M408 230C380 238 354 250 336 266C348 256 344 250 336 252C346 244 344 238 336 240C348 230 366 222 382 218Z' fill='#efece2'/>
+<path d='M406 244C382 250 362 258 348 270C360 262 358 256 352 258C362 250 376 242 392 236Z' fill='#e6e2d6'/>
+<path d='M508 208C540 202 570 214 590 232C598 239 598 247 588 249C574 251 556 242 540 233C524 224 510 219 500 220C502 213 505 209 508 208Z' fill='#e2ded2' transform='translate(8 11)'/>
+<path d='M396 262C388 230 402 202 440 190C478 177 516 180 542 196C560 207 566 224 554 240C540 258 502 268 462 270C434 271 408 270 396 262Z' fill='url(#bodyG)'/>
+<path d='M402 228C418 200 462 186 504 188C528 190 542 198 548 208C516 194 470 196 440 208C420 216 408 222 402 228Z' fill='#cfcabc' opacity='.5'/>
+<path d='M422 266C464 272 510 266 542 246C530 260 498 270 462 271C440 271 428 269 422 266Z' fill='#c6c1b3' opacity='.45'/>
+<ellipse cx='524' cy='224' rx='26' ry='19' fill='url(#bodyG)'/>
+<path d='M518 230C548 220 574 202 596 176C604 184 608 192 606 200C586 226 558 242 528 246Z' fill='url(#bodyG)'/>
+<g id='headBob'>
+<path d='M596 138C586 132 578 134 572 142C582 140 590 144 598 150Z' fill='#e8e4d8'/>
+<ellipse cx='614' cy='158' rx='27' ry='22' fill='#fbfaf5'/>
+<ellipse cx='620' cy='154' rx='14' ry='11' fill='#f2e3bd' opacity='.5'/>
+<ellipse id='eye' cx='623' cy='151' rx='5.5' ry='5.5' fill='#24262c'/>
+<circle id='eyeHi' cx='625' cy='149' r='1.8' fill='#fff' opacity='.9'/>
+<g id='pouchW'>
+<path d='M640 160C652 214 706 226 752 206C768 199 778 186 780 178L774 175C746 198 690 204 646 156Z' fill='url(#pouchG)'/>
+<path d='M654 180q32 18 76 4' stroke='#c98a3f' stroke-width='1.6' fill='none' opacity='.4'/>
+<path d='M652 192q36 16 80 0' stroke='#c98a3f' stroke-width='1.6' fill='none' opacity='.3'/>
+</g>
+<path d='M634 140C690 148 744 158 776 168Q784 171 780 178L640 162Z' fill='url(#beakG)'/>
+<path d='M648 150q10 2 16 5' stroke='#c07a2c' stroke-width='1.5' fill='none' opacity='.6'/>
+<path d='M772 167q8 3 6 9' stroke='#b95f1e' stroke-width='2' fill='none'/>
+</g>
+<path d='M506 206C540 200 572 212 594 232C604 240 606 248 596 251C588 253 580 250 574 246C560 238 544 230 528 224C514 219 502 218 496 219C498 211 502 207 506 206Z' fill='url(#wingG)'/>
+<ellipse cx='582' cy='245' rx='13' ry='9' fill='url(#wingG)'/>
+<g stroke='#a9a598' stroke-width='1.5' fill='none' opacity='.45'><path d='M546 218q10 10 8 22'/><path d='M562 226q9 9 7 18'/></g>
+</g>
+<path id='legNt' d='M438 264L470 330' fill='none' stroke='#4b505a' stroke-width='13' stroke-linecap='round'/>
+<path id='legNs' d='M470 330L488 396' fill='none' stroke='#4b505a' stroke-width='10' stroke-linecap='round'/>
+<g id='footN'><path d='M-11 -3L15 -5Q23 -3 21 3L13 7L-9 6Q-15 2 -11 -3Z' fill='#4b505a'/></g>
+</svg>
+<script>
+(function(){var $=function(i){return document.getElementById(i)},S=3.4,G=2.05,V=530,A=.7,SC=0,T=-1,NB=2.4,BU=-1,L1=88,L2=94,CR=34,BX=470,BY=400;
+function ik(hx,hy,tx,ty){var dx=tx-hx,dy=ty-hy,d=Math.sqrt(dx*dx+dy*dy)||1e-3,m=L1+L2-.6;if(d>m){dx*=m/d;dy*=m/d;d=m}var a=(L1*L1-L2*L2+d*d)/(2*d),h=Math.sqrt(Math.max(0,L1*L1-a*a)),u=dx/d,v=dy/d;return{kx:hx+u*a+v*h,ky:hy+v*a-u*h,tx:hx+dx,ty:hy+dy}}
+function P(a,t){var w=a*G*57.2958,c=a*57.2958,px=BX+Math.cos(a)*CR,py=BY+Math.sin(a)*CR,fx=BX-Math.cos(a)*CR,fy=BY-Math.sin(a)*CR,b=Math.sin(2*a)*2,r=ik(438,264+b,px,py-6),f=ik(428,262+b,fx,fy-6);
+$('spokesR').setAttribute('transform','rotate('+w+' 320 382)');$('spokesF').setAttribute('transform','rotate('+w+' 640 382)');
+$('crankN').setAttribute('transform','rotate('+c+' 470 400)');$('crankF').setAttribute('transform','rotate('+(c+180)+' 470 400)');$('ringN').setAttribute('transform','rotate('+c+' 470 400)');
+$('pedalN').setAttribute('transform','translate('+px+' '+py+')');$('pedalF').setAttribute('transform','translate('+fx+' '+fy+')');
+$('legNt').setAttribute('d','M438 '+(264+b)+'L'+r.kx+' '+r.ky);$('legNs').setAttribute('d','M'+r.kx+' '+r.ky+'L'+r.tx+' '+r.ty);
+$('legFt').setAttribute('d','M428 '+(262+b)+'L'+f.kx+' '+f.ky);$('legFs').setAttribute('d','M'+f.kx+' '+f.ky+'L'+f.tx+' '+f.ty);
+$('footN').setAttribute('transform','translate('+r.tx+' '+(r.ty+2)+')rotate('+(Math.sin(a)*8)+')');$('footF').setAttribute('transform','translate('+f.tx+' '+(f.ty+2)+')rotate('+(-Math.sin(a)*8)+')');
+$('pelican').setAttribute('transform','translate(0 '+b+')');$('headBob').setAttribute('transform','translate(0 '+(Math.sin(2*a+.9)*1.3)+')');
+$('pouchW').setAttribute('transform','rotate('+(Math.sin(2*a+1.3)*2.4)+' 642 158)');$('chainMove').setAttribute('stroke-dashoffset',(-a*25)%11);
+$('clouds').setAttribute('transform','translate('+(-((SC*.1+t*14)%960))+' 0)');$('hills').setAttribute('transform','translate('+(-((SC*.22)%960))+' 0)');
+$('trees').setAttribute('transform','translate('+(-((SC*.5)%960))+' 0)');$('roadmarks').setAttribute('transform','translate('+(-((SC)%960))+' 0)');
+if(t>NB){BU=t+.16;NB=t+2.2+Math.random()*3.4}var e=(t<BU)?.6:5.5;$('eye').setAttribute('ry',e);$('eyeHi').setAttribute('opacity',e>1?.9:0)}
+var R=0;try{R=matchMedia('(prefers-reduced-motion: reduce)').matches}catch(x){}
+if(R){P(.9,1)}else{(function k(n){if(T<0)T=n;var d=Math.min(.05,(n-T)/1e3);T=n;A+=S*d;SC+=V*d;P(A,n/1e3);requestAnimationFrame(k)})(performance.now())}
+window.__pose=function(a){P(a,1)}})();
+</script>
+</body>
+</html>
