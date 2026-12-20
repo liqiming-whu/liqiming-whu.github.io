@@ -2,13 +2,30 @@
 {% block main %}
 <main id="main" class="wrap">
   <section class="home-hero">
-    <h1>{{ site.home.headline }}</h1>
-    <p>{{ site.home.intro }}</p>
-    <div class="hero-actions">
-      <a class="btn btn-primary" href="/projects.html">看看项目</a>
-      <a class="btn" href="/resume.html">简历</a>
-      <a class="btn" href="/articles.html">翻翻笔记</a>
+    <div class="hero-copy">
+      <p class="hero-eyebrow"><span class="eyebrow-mark"></span>VENUSLEeyous / 研究 · 工具 · 随笔</p>
+      <h1>{{ site.home.headline }}</h1>
+      <p>{{ site.home.intro }}</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="/projects.html">看看项目</a>
+        <a class="btn" href="/resume.html">简历</a>
+        <a class="btn" href="/articles.html">翻翻笔记</a>
+      </div>
     </div>
+    <aside class="hero-panel" aria-label="站点概览">
+      <div class="hero-panel-top"><span class="panel-live"><span></span>WORKING NOTES</span><span>2021 — NOW</span></div>
+      <div class="hero-panel-body">
+        <p class="panel-label">CURRENT FIELD</p>
+        <h2>生信 × AI Agent</h2>
+        <p class="panel-copy">把复杂的问题拆开，把好用的工具留下。这里是 Venuslee 的实验台、工具箱和一点点生活记录。</p>
+        <div class="panel-rule" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+      <dl class="hero-stats">
+        <div><dt>NOTES</dt><dd>{{ stats.posts }}</dd></div>
+        <div><dt>PROJECTS</dt><dd>{{ stats.projects }}</dd></div>
+        <div><dt>BASED IN</dt><dd>WHU</dd></div>
+      </dl>
+    </aside>
   </section>
 
   {% if projects %}
