@@ -296,7 +296,11 @@ def load_projects():
             it["color"] = g["color"]
             it["span"] = it["since"].replace("-", ".") if it["since"] == it["updated"] else f'{it["since"].replace("-", ".")}–{it["updated"].replace("-", ".")}'
     ticks = [{"x": x(date(y, 1, 1)), "label": str(y)} for y in range(start.year, end.year + 1)]
-    recent = sorted(items, key=lambda it: str(it["updated"]), reverse=True)
+    recent = sorted(
+        [it for it in items if not it.get("private")],
+        key=lambda it: (str(it["updated"]), str(it["since"])),
+        reverse=True,
+    )
     return {"groups": groups, "ticks": ticks, "recent": recent, "early": data.get("early") or []}
 
 

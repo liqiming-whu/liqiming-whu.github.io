@@ -4,48 +4,93 @@
 {% block main %}
 <main id="main" class="wrap resume">
   <header class="page-head resume-head">
-    <div>
-      <h1>{{ site.author }}</h1>
-      <p class="resume-role">{{ site.profile_role }}</p>
+    <div class="resume-intro">
+      <div class="resume-identity">
+        <img class="resume-avatar no-print" src="/assets/img/tx.jpg" alt="{{ site.author }}" width="64" height="64">
+        <div>
+          <h1>{{ site.author }}</h1>
+          <p class="resume-role">{{ site.profile_role }}</p>
+        </div>
+      </div>
       <p class="resume-summary">{{ resume.summary }}</p>
+      {% if resume.highlights %}
+      <dl class="resume-stats">
+        <div>
+          <dt>收录项目</dt>
+          <dd>{{ stats.projects }} 个</dd>
+        </div>
+        {% for h in resume.highlights %}
+        <div>
+          <dt>{{ h.label }}</dt>
+          <dd>{{ h.value }}</dd>
+        </div>
+        {% endfor %}
+      </dl>
+      {% endif %}
     </div>
     <ul class="resume-contact">
       <li><a href="mailto:{{ site.email }}"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg> {{ site.email }}</a></li>
       <li><a href="{{ site.github }}" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg> github.com/liqiming-whu</a></li>
-      <li><a href="/projects.html"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg> 开源项目 {{ stats.projects }} 个</a></li>
+      <li><a href="/projects.html"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg> 项目全集（{{ stats.projects }} 个）</a></li>
       <li class="no-print"><button class="btn btn-sm" type="button" onclick="window.print()"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg> 打印或存为 PDF</button></li>
     </ul>
   </header>
 
+  {% if resume.education %}
+  <section class="resume-section">
+    <h2>教育背景</h2>
+    <ol class="edu-list">
+      {% for ed in resume.education %}
+      <li>
+        <span class="date edu-period">{{ ed.period }}</span>
+        <div>
+          <div class="edu-head">
+            <strong class="edu-school">{{ ed.school }}</strong>
+            <span class="edu-degree">{{ ed.degree }}</span>
+          </div>
+          {% if ed.detail %}<p class="edu-detail">{{ ed.detail }}</p>{% endif %}
+        </div>
+      </li>
+      {% endfor %}
+    </ol>
+  </section>
+  {% endif %}
+
+  <section class="resume-section">
+    <h2>技术与技能</h2>
+    <dl class="skill-list">
+      {% for sk in resume.skills %}
+      <div class="skill-item">
+        <dt>
+          <span class="skill-name">{{ sk.name }}</span>
+          {% if sk.tags %}
+          <span class="skill-tags">
+            {% for t in sk.tags %}<span class="skill-tag">{{ t }}</span>{% endfor %}
+          </span>
+          {% endif %}
+        </dt>
+        <dd>{{ sk.html|safe }}</dd>
+      </div>
+      {% endfor %}
+    </dl>
+  </section>
+
   {% if resume.featured %}
   <section class="resume-section">
-    <h2>项目</h2>
+    <h2>代表项目</h2>
     <div>
       <ul class="proj-list proj-list--home">
         {% for it in resume.featured %}
-        <li style="--c:{{ it.color }}"><a href="{{ it.url }}" target="_blank" rel="noopener">
-          <span class="proj-name">{{ it.repo }}</span>
-          <span class="proj-desc">{{ it.desc }}</span>
-          <span class="proj-meta"><span>{{ it.lang }}</span><span class="date">{{ it.span }}</span></span>
-        </a></li>
+        <li style="--c:{{ it.color }}">{% set project_date = it.span %}{% include '_project_item.html' %}</li>
         {% endfor %}
       </ul>
-      <p class="paper-note">更多见<a href="/projects.html">项目页</a>，共 {{ stats.projects }} 个。</p>
+      <p class="paper-note">完整时间轴与其余仓库见<a href="/projects.html">项目页</a>，共 {{ stats.projects }} 个。</p>
     </div>
   </section>
   {% endif %}
 
   <section class="resume-section">
-    <h2>技能</h2>
-    <dl class="skill-list">
-      {% for sk in resume.skills %}
-      <div><dt>{{ sk.name }}</dt><dd>{{ sk.html|safe }}</dd></div>
-      {% endfor %}
-    </dl>
-  </section>
-
-  <section class="resume-section">
-    <h2>论文</h2>
+    <h2>学术论文</h2>
     <div>
       <ol class="paper-list">
         {% for p in resume.papers %}
@@ -64,18 +109,37 @@
         {% endfor %}
       </ol>
       {% if resume.in_progress %}
-      <ul class="paper-pending">
-        {% for t in resume.in_progress %}<li>{{ t }}</li>{% endfor %}
-      </ul>
+      <div class="paper-pending-wrap">
+        <h3 class="paper-subhead">在投 / 返修稿件</h3>
+        <ul class="paper-pending-list">
+          {% for item in resume.in_progress %}
+          {% if item is mapping %}
+          <li>
+            <span class="date pending-status">{{ item.status }}</span>
+            <div>
+              <div class="paper-venue pending-head">
+                <strong class="pending-journal"><em>{{ item.journal }}</em></strong>
+                <span class="badge badge-strong">{{ item.role }}</span>
+                {% if item.rank %}<span class="badge">{{ item.rank }}</span>{% endif %}
+                {% if item.impact %}<span class="badge">IF {{ item.impact }}</span>{% endif %}
+              </div>
+              {% if item.topic %}<p class="pending-topic">{{ item.topic }}</p>{% endif %}
+            </div>
+          </li>
+          {% else %}
+          <li class="pending-plain">{{ item }}</li>
+          {% endif %}
+          {% endfor %}
+        </ul>
+      </div>
       {% endif %}
       <p class="paper-note"># 表示共同第一作者；分区为 2026 新锐期刊分区（大类），影响因子为 2026 年 6 月发布的 JCR。</p>
     </div>
   </section>
 
-
   {% if resume.awards %}
   <section class="resume-section">
-    <h2>获奖</h2>
+    <h2>荣誉获奖</h2>
     <ul class="award-list">{% for a in resume.awards %}<li>{{ a }}</li>{% endfor %}</ul>
   </section>
   {% endif %}

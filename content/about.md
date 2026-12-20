@@ -6,7 +6,7 @@
 
 那时候的日常大概是这样的：写个脚本处理测序数据，脚本报错；查了一下午，发现是少了个 tab。修好之后顺手把终端和 vim 又配得顺手了一点，然后继续报错。
 
-后来兴趣一路拐进了 AI Agent。现在大部分空闲时间都在给 [Operit](https://github.com/AAswordman/Operit)、SillyTavern、DeepSeek Harness 这些宿主写插件：让模型知道现在几点、天气如何，给角色加上长期记忆，或者把一套工作流整理成 Skill。生信的老本行也没丢，[pybiotk](https://github.com/liqiming-whu/pybiotk) 还在维护。做过的东西都列在[项目](/projects.html)页。
+后来兴趣一路拐进了 AI Agent。现在大部分空闲时间都在给 [Operit](https://github.com/AAswordman/Operit)、Google Antigravity、Claude Code、Codex、DeepSeek Harness 这些宿主写插件：让模型知道现在几点、天气如何，给角色加上本地长期记忆与语音信箱，或者把一套工作流整理成跨平台工具与 Skill。生信的老本行也没丢，[pybiotk](https://github.com/liqiming-whu/pybiotk) 还在维护。做过的东西都列在[项目](/projects.html)页。
 
 ## 关于这个站
 
