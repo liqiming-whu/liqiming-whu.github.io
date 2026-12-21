@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Pelican Lab · 两只鹈鹕的前八秒</title>
+<style>
+  * { box-sizing: border-box }
+  body {
+    --bg: #f1f6f3; --ink: #163e3a; --line: #c9dcd3; --button: #fff; --green: #106757;
+    margin: 0; padding: 12px; height: 100dvh; background: var(--bg); color: var(--ink);
+    font: 14px/1.4 system-ui,"Microsoft YaHei",sans-serif;
+    display: grid; grid-template-rows: minmax(0,1fr) auto; gap: 12px
+  }
+  main { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px }
+  figure { margin: 0; min-width: 0; display: grid; grid-template-rows: minmax(0,1fr) auto; align-items: center; gap: 7px }
+  iframe { display: block; width: 100%; aspect-ratio:4/3; height: auto; max-height: 100%; border: 0; border-radius: 7px; pointer-events: none }
+  figcaption { text-align:center; font-weight:600; font-size:clamp(11px,1.8vw,14px); line-height:1.3 }
+  figcaption span { color: var(--green); font-weight:700; padding-right: 5px }
+  nav { display:flex;align-items:center;gap:9px }
+  button {
+    cursor:pointer; background: var(--button); color: var(--ink); border:1px solid var(--line);
+    padding:7px 12px; min-height:36px; white-space:nowrap; border-radius:7px; font:inherit; font-weight:550
+  }
+  button:hover { border-color:var(--green) }
+  button:disabled { opacity: .55;cursor: wait }
+  #play { color:white; background:#106757; border-color:#106757; min-width:66px }
+  output { white-space: nowrap; font: 13px ui-monospace,Consolas,monospace; min-width:5em; text-align:right }
+  input { flex:1;min-width:25px;cursor:pointer;accent-color:var(--green);height:32px }
+  button:focus-visible, input:focus-visible { outline: 2px solid #c87c25;outline-offset:2px }
+  #status { padding: 3px; font-size: 13px; text-align:center }
+  [hidden] { display:none }
+  @media (max-width:520px) {
+    body {padding:8px;gap:7px}
+    main {gap:6px}
+    nav {gap:5px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) auto}
+    input { grid-column:1/-1; grid-row:1; width:100%;margin:0;height:23px }
+    button {font-size:12px;min-height:31px;padding:5px 4px}
+    #play {min-width:0}
+    output {font-size:11px}
+    figcaption span {display:none}
+  }
+  @media (max-width:350px) {
+    figure {grid-template-rows:minmax(0,1fr) 29px}
+    figcaption {align-self:center}
+  }
+  @media (max-aspect-ratio:4/5) {
+    main {grid-template-columns:1fr;grid-template-rows:repeat(2,minmax(0,1fr))}
+    figure {height:100%}
+  }
+  @media (prefers-color-scheme:dark) {
+    body {--bg:#142422;--ink:#ebf6f1;--line:#3c5953;--green:#8fdccc;--button:#233c36}
+  }
+</style>
+</head>
+<body>
+<main>
+  <figure><iframe id="a" sandbox="allow-same-origin" tabindex="-1" title="戴绿帽子的鹈鹕骑着碧绿色自行车经过灯塔"></iframe>
+    <figcaption><span>A</span>GPT-6.3 Astra</figcaption>
+  </figure>
+  <figure><iframe id="b" sandbox="allow-same-origin" tabindex="-1" title="落日下，鹈鹕骑着车筐里装了鱼和面包的自行车"></iframe>
+    <figcaption><span>B</span>DeepSeek V4.1 Flash 1214</figcaption>
+  </figure>
+</main>
+<nav aria-label="同步回放前八秒" hidden>
+  <button type="button" id="play">播放</button>
+  <button type="button" id="reset">归零</button>
+  <button type="button" id="moment" title="停在第 4 秒">第 4 秒</button>
+  <input type="range" id="clock" min="0" max="8" value="0" step="0.01" aria-label="同步定位，单位为秒">
+  <output for="clock" aria-live="off">0.00 s</output>
+  <button type="button" id="step" title="前进 1/30 秒">下一帧</button>
+</nav>
+<div id="status" role="status">正在准备两幅动画…</div>
+<script>
+  const $ = id => document.getElementById(id)
+  const statusBox = $('status')
+  const play = $('play')
+  const range = $('clock')
+  const label = document.querySelector('output')
+  function openArt(frame, url) {
+    return new Promise((resolve, reject) => {
+      frame.addEventListener('load', () => {
+        if (frame.getAttribute('src') !== url) return
+        try {
+          const doc = frame.contentDocument
+          if (doc.URL === 'about:blank') return
+          const svg = doc.documentElement
+          svg.style.width = '100%'
+          svg.style.height = '100%'
+          svg.pauseAnimations()
+          svg.setCurrentTime(0)
+          resolve(svg)
+        } catch (error) { reject(error) }
+      })
+      frame.addEventListener('error', reject)
+      frame.src = url
+    })
+  }
+  Promise.all([openArt($('a'),'./astra.svg'),openArt($('b'),'./deepseek.svg')]).then(arts => {
+    let t = 0, animation = 0, start = 0
+    const limit = Number(range.max)
+    function seek(value) {
+      t = Math.max(0,Math.min(value,limit))
+      for (const svg of arts) svg.setCurrentTime(t)
+      range.value = String(t)
+      label.textContent = t.toFixed(2)+' s'
+      if (!animation) play.textContent = t >= limit ? '重播' : '播放'
+    }
+    function pause() {
+      cancelAnimationFrame(animation)
+      animation = 0
+      play.textContent = t >= limit ? '重播' : '播放'
+    }
+    function tick(now) {
+      seek((now - start) / 1000)
+      if (t >= limit) pause()
+      else animation = requestAnimationFrame(tick)
+    }
+    play.onclick = () => {
+      if (animation) { pause(); return }
+      if (t >= limit) seek(0)
+      play.textContent = '暂停'
+      start = performance.now() - t * 1000
+      animation = requestAnimationFrame(tick)
+    }
+    range.oninput = () => { pause(); seek(Number(range.value)) }
+    $('reset').onclick = () => { pause(); seek(0) }
+    $('moment').onclick = () => { pause(); seek(4) }
+    $('step').onclick = () => { pause(); seek(t >= limit ? 0 : t + 1/30) }
+    document.addEventListener('visibilitychange', () => { if (document.hidden) pause() })
+    statusBox.hidden = true
+    document.querySelector('nav').hidden = false
+    seek(0)
+  }).catch(() => { statusBox.textContent = '浏览器未能加载同步回放，请用文章下方的链接打开单幅动画。' })
+</script>
+</body>
+</html>
