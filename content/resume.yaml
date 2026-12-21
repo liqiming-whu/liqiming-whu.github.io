@@ -21,10 +21,10 @@ education:
 # 「代表项目」一节展示的仓库，按顺序显示，介绍取自 projects.yaml
 featured_projects:
   - antigravity-plugins
+  - pelican-lab
   - CPA-Dock
   - codex-plugins
   - dsh-persona-hub
-  - claude-code-plugins
   - Operit-Environment-Context-Injector
   - comfyui-skills
   - pybiotk
@@ -105,7 +105,7 @@ skills:
     text: 分析 RNA-seq、CLIP-seq / eCLIP、CLASH / RIC-seq、ChIP-seq、CUT&Tag、GRO-seq、5′ RACE 等测序数据及蛋白质组 IP/MS 数据，构建蛋白与调控互作网络。独立开发并维护 PyPI 开源生信工具包 [pybiotk](https://pypi.org/project/pybiotk/)；独立开发嵌合 RNA 测序分析工具包 ChimeFinder 及配套 Snakemake 流程（投稿论文配套软件，发表后开源）。
   - name: 全栈与跨平台开发
     tags: [Python / C 扩展, TypeScript, Go, Rust / Tauri, Kotlin / Android, R, Linux]
-    text: 熟练使用 Python（含 C 扩展）、R、TypeScript / Node.js 实现个性化分析与服务端工具链，具备 Go、Rust（Tauri v2 桌面端）与 Kotlin（Jetpack Compose 原生 Android）跨平台应用开发与构建经验（如跨三端本地控制台 [CPA-Dock](https://github.com/liqiming-whu/CPA-Dock)）；为武汉大学高等研究院开发内部文献数据库（初版见 FirstAuthor-Mine），独立开发并部署内嵌基因组浏览器的小鼠 piRNA 互作数据库 piTAR（pitar.cn）；熟悉 Linux 集群维护与多人协作开发。
+    text: 熟练使用 Python（含 C 扩展）、R、TypeScript / Node.js 实现个性化分析与服务端工具链，具备 Go、Rust（Tauri v2 桌面端）与 Kotlin（Jetpack Compose 原生 Android）跨平台应用开发与构建经验（如跨三端本地控制台 [CPA-Dock](https://github.com/liqiming-whu/CPA-Dock) 与本地大模型评测桌面端 [pelican-lab](https://github.com/liqiming-whu/pelican-lab)）；为武汉大学高等研究院开发内部文献数据库（初版见 FirstAuthor-Mine），独立开发并部署内嵌基因组浏览器的小鼠 piRNA 互作数据库 piTAR（pitar.cn）；熟悉 Linux 集群维护与多人协作开发。
 
 awards:
   - 武汉大学优秀博士学业奖学金一等奖

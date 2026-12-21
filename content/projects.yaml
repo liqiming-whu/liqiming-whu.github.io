@@ -1,4 +1,4 @@
-# 项目页的数据。since/updated 是首次和最近一次提交的年月，新项目照着格式加一条即可。
+# 项目页的数据。since/updated 是首次和最近一次提交的年月，新项目照着格式加一条即可；recent: false 可排除出首页「最近在做」。
 groups:
   - name: Operit 插件与 Skills
     desc: 给安卓上的 AI Agent「Operit」写的插件和技能包，占了这两年的大头。
@@ -19,12 +19,13 @@ groups:
     items:
       - { repo: antigravity-plugins, desc: "Google Antigravity 插件合集：侧边栏人设控制台与哈基米、小克双形象人设，缓存友好环境上下文注入，零显存本机 ONNX 分角色长期记忆引擎（persona-memory v2.2）与「哈基米记忆屋」，以及支持六类语音服务对话内联播放的「留声匣」（voice-mailbox）。", lang: Python, since: "2026-11", updated: "2026-12" }
       - { repo: codex-plugins, desc: "Codex 插件市场（venuslee-codex）：基于 Node.js 内置 SQLite 零依赖实现缓存友好的环境上下文注入，以及直连六类语音服务、支持本机试听分组与检索的语音信箱「留声匣」。", lang: JavaScript, since: "2026-12", updated: "2026-12" }
-      - { repo: claude-code-plugins, desc: "Claude Code 插件合集：人设控制台用 /persona 切换人设，状态栏显示额度、上下文和缓存命中率；环境上下文给每条消息附上时间和天气。人设包和 DSH 版通用。", lang: TypeScript, since: "2026-12", updated: "2026-12" }
+      - { repo: claude-code-plugins, desc: "Claude Code 插件合集：人设控制台用 /persona 切换人设，状态栏显示额度、上下文和缓存命中率；环境上下文给每条消息附上时间和天气。人设包和 DSH 版通用。", lang: TypeScript, since: "2026-12", updated: "2026-12", recent: false }
       - { repo: dsh-persona-hub, desc: "DeepSeek Harness 人设控制台：内置哈基米、小克、小鲸鱼三位人设，侧栏一键切换、按会话绑定，预览写实和二次元双形象，显示上下文负载；附人设管理 Skill 和裸模工具预设。", lang: TypeScript, since: "2026-11", updated: "2026-12" }
   - name: 其他 Agent 与聊天客户端
-    desc: 同样的想法搬到别的宿主上：让模型知道「现在」是什么时候、在哪儿，或者给本地工具配个顺手的跨平台控制台。
+    desc: 同样的想法搬到别的宿主上：让模型知道「现在」是什么时候、在哪儿，或者给本地代理与模型评测做个顺手的桌面 / 跨平台工具。
     color: "#7462B0"
     items:
+      - { repo: pelican-lab, desc: "鹈鹕实验室 · Windows 本地大模型检测桌面端（Tauri 2 + Rust + React）：集成 Dubias 数字指纹（84 个参考模型）、Candy Eval 糖果推理与三栏同步时间轴的鹈鹕 SVG 动画对照，支持完全离线手动粘贴与四协议 API 直连，免反代并本地留档比对。", lang: TypeScript, since: "2026-12", updated: "2026-12" }
       - { repo: CPA-Dock, desc: "CLIProxyAPI 跨平台启动器与本机控制台（Windows / macOS / Android）：统一管理独立内核、SIWC 绑定入口与插件开关，支持内核和管理面板独立热更新、回退及手机后台保活引导。", lang: Go, since: "2026-12", updated: "2026-12" }
       - { repo: SillyTavern-PresetLab, desc: "SillyTavern 预设编辑器，能看清最终发给模型的上下文和 Token 分布。", lang: JavaScript, since: "2026-06", updated: "2026-10" }
       - { repo: SillyTavern-Environment-Context, desc: "给 SillyTavern 注入时间、天气、地点、节假日等现实信息。", lang: JavaScript, since: "2026-08", updated: "2026-10" }
